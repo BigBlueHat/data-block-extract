@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const { URL } = require('url');
+import fs from 'node:fs';
+import { URL } from 'node:url';
 
-const axios = require('axios');
-const cheerio = require('cheerio');
-const argv = require('yargs');
+import axios from 'axios';
+import { load } from 'cheerio';
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 
 const withinComments = new RegExp(/(\s*<!--\s*)([\s\S]*?)(\s*-->\s*)/gm);
 
 function extractDatablocks(markup) {
-  const $ = cheerio.load(markup);
+  const $ = load(markup);
   const datablocks = $('script[type^="application/ld+json"]');
   if (datablocks.length > 0) {
     datablocks.each((idx, script_el) => {
@@ -24,7 +25,8 @@ function extractDatablocks(markup) {
   }
 }
 
-argv
+yargs()
+  .scriptName('data-block-extract')
   .usage('Usage: $0 <url|path>')
   .command('$0 <url|path>', 'extract datablock(s) from URL or file path',
     () => {},
@@ -52,7 +54,7 @@ argv
     }
   )
   .help()
-  .argv;
+  .parse(hideBin(process.argv));
 
 /**
  * TODO: avoid these mime types at all costs
