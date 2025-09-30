@@ -54,4 +54,4 @@ At the moment there is no additional parsing, but that's coming!
 
 ## License
 
-MIT
+[MIT](LICENSE) Copyright 2025 BigBlueHat
