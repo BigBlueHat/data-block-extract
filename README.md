@@ -7,7 +7,7 @@ They look like this...
 ```html
 <script type="application/ld+json">
 {
-  "@context": "http://schema.org/",
+  "@context": "https://schema.org/",
   "type": "SoftwareApplication",
   "name": "data block extractor",
   "alternateName": "data-block-extractor"
@@ -32,15 +32,15 @@ use this awesomeness!
 ## Usage
 
 ```sh
-$ data-block-extract http://bestbuy.com/
+$ data-block-extract 'https://bestbuy.com/'
 ```
 
-Three results are (currently) found at [BestBuy](http://bestbuy.com/), which
+Three results are (currently) found at [BestBuy](https://bestbuy.com/), which
 looks like this in the output:
 ```
-{"@context" : "http://schema.org","@type" : "WebSite","name" : "Best Buy","url" : "http://www.bestbuy.com/"}
+{"@context" : "https://schema.org","@type" : "WebSite","name" : "Best Buy","url" : "https://www.bestbuy.com/"}
 
-{"@context": "http://schema.org","@type": "Organization","name": "Best Buy","url": "http://www.bestbuy.com/","sameAs": ["http://www.facebook.com/bestbuy","https://twitter.com/BestBuy","https://plus.google.com/+BestBuy","https://www.instagram.com/bestbuy/","https://www.youtube.com/user/bestbuy","https://www.linkedin.com/company/best-buy","https://pinterest.com/BestBuy"],"contactPoint": [{"@type": "ContactPoint","telephone": "+1-888-237-8289","contactType": "customer service","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}, {"@type": "ContactPoint","telephone": "+1-888-574-1301","contactType": "credit card support","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}]}
+{"@context": "https://schema.org","@type": "Organization","name": "Best Buy","url": "https://www.bestbuy.com/","sameAs": ["https://www.facebook.com/bestbuy","https://twitter.com/BestBuy","https://plus.google.com/+BestBuy","https://www.instagram.com/bestbuy/","https://www.youtube.com/user/bestbuy","https://www.linkedin.com/company/best-buy","https://pinterest.com/BestBuy"],"contactPoint": [{"@type": "ContactPoint","telephone": "+1-888-237-8289","contactType": "customer service","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}, {"@type": "ContactPoint","telephone": "+1-888-574-1301","contactType": "credit card support","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}]}
 
 {"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www-ssl.bestbuy.com/","name":"Best Buy"}}]}
 ```
