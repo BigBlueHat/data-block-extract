@@ -1,4 +1,4 @@
-# HTML5 data block extractor
+# Data Block Extractor
 
 Did you know you can embed "raw" data into an HTML `<script>` tag? The HTML5
 spec calls them [data blocks](https://www.w3.org/TR/html5/semantics-scripting.html#data-block).
@@ -14,6 +14,10 @@ They look like this...
 }
 </script>
 ```
+
+Data Blocks are used by to embed [JSON-LD](https://json-ld.org/) Web page,
+product, and other SEO metadata. The can also be used to store in-page static
+content such as templates.
 
 This little command-line script takes a URL or a file, and extracts the content
 from any data blocks found in that file.
@@ -37,7 +41,8 @@ $ data-block-extract 'https://bestbuy.com/'
 
 Three results are (currently) found at [BestBuy](https://bestbuy.com/), which
 looks like this in the output:
-```
+
+```jsonl
 {"@context" : "https://schema.org","@type" : "WebSite","name" : "Best Buy","url" : "https://www.bestbuy.com/"}
 
 {"@context": "https://schema.org","@type": "Organization","name": "Best Buy","url": "https://www.bestbuy.com/","sameAs": ["https://www.facebook.com/bestbuy","https://twitter.com/BestBuy","https://plus.google.com/+BestBuy","https://www.instagram.com/bestbuy/","https://www.youtube.com/user/bestbuy","https://www.linkedin.com/company/best-buy","https://pinterest.com/BestBuy"],"contactPoint": [{"@type": "ContactPoint","telephone": "+1-888-237-8289","contactType": "customer service","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}, {"@type": "ContactPoint","telephone": "+1-888-574-1301","contactType": "credit card support","contactOption": "TollFree","availableLanguage": ["English","Spanish"]}]}
